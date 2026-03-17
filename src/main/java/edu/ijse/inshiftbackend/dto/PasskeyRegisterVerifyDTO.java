@@ -13,5 +13,6 @@ public class PasskeyRegisterVerifyDTO {
     @NotBlank(message = "Credential JSON is required")
     private String credentialJson;
 
+    @NotBlank(message = "Device name is required")
     private String deviceName;
 }
