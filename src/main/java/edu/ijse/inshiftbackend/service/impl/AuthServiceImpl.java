@@ -45,9 +45,6 @@ public class AuthServiceImpl implements AuthService {
         String accessToken = jwtUtil.generateAccessToken(employee.getEmail(), employee.getRole().name());
         String refreshToken = jwtUtil.generateRefreshToken(employee.getEmail());
 
-        System.out.println("access "+ accessToken);
-        System.out.println("refresh"+refreshToken);
-
         employee.setLastPasswordAuthenticatedAt(LocalDateTime.now());
         employeeRepository.save(employee);
 
@@ -64,8 +61,6 @@ public class AuthServiceImpl implements AuthService {
         if (refreshTokenRequestDTO == null || refreshTokenRequestDTO.getRefreshToken() == null || refreshTokenRequestDTO.getRefreshToken().isBlank()) {
             throw new BadCredentialsException("Refresh token is required");
         }
-
-        System.out.println("refresh token called");
 
         String refreshToken = refreshTokenRequestDTO.getRefreshToken().trim();
 

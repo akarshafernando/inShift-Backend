@@ -183,20 +183,17 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     private String generateNextEmpCode() {
-        Employee lastEmployee = employeeRepository.findTopByOrderByEmployeeIdDesc().orElse(null);
+        List<Employee> employees = employeeRepository.findAll();
 
-        if (lastEmployee == null || lastEmployee.getEmpCode() == null || lastEmployee.getEmpCode().isBlank()) {
-            return "EMP-001";
-        }
+        int maxNumber = employees.stream()
+                .map(Employee::getEmpCode)
+                .filter(code -> code != null && code.toUpperCase().startsWith("EMP"))
+                .map(code -> code.toUpperCase().replace("EMP", "").replace("-", "").trim())
+                .filter(num -> num.matches("\\d+"))
+                .mapToInt(Integer::parseInt)
+                .max()
+                .orElse(0);
 
-        String lastCode = lastEmployee.getEmpCode().trim().toUpperCase();
-
-        try {
-            String numericPart = lastCode.replace("EMP-", "").trim();
-            int nextNumber = Integer.parseInt(numericPart) + 1;
-            return String.format("EMP-%03d", nextNumber);
-        } catch (Exception e) {
-            throw new BadRequestException("Failed to generate next employee code");
-        }
+        return String.format("EMP%03d", maxNumber + 1);
     }
 }

@@ -4,6 +4,8 @@ import edu.ijse.inshiftbackend.util.JwtFilter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
@@ -19,7 +21,7 @@ import java.security.SecureRandom;
 
 @Configuration
 @RequiredArgsConstructor
-@EnableMethodSecurity // allows @PreAuthorize, @Secured
+@EnableMethodSecurity
 public class SecurityConfig {
 
     private final UserDetailsService userDetailsService;
@@ -40,14 +42,29 @@ public class SecurityConfig {
                                             "/swagger-ui/**",
                                             "/v3/api-docs/**",
                                             "/v3/api-docs",
-                                            "/swagger-resources/**",
-                                            "/webjars/**").permitAll()
+                                            "/swagger-resources/**").permitAll()
                         .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
                         .requestMatchers("/api/v1/emp/**").hasAnyRole("EMPLOYEE","HR","ADMIN")
                         .anyRequest().authenticated()
                 )
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+                )
+                .exceptionHandling(ex -> ex
+                        .authenticationEntryPoint((request, response, authException) -> {
+                            response.setStatus(HttpStatus.UNAUTHORIZED.value());
+                            response.setContentType(MediaType.APPLICATION_JSON_VALUE);
+                            response.getWriter().write(
+                                    "{\"status\":401,\"message\":\"Authentication required or token expired\",\"data\":null}"
+                            );
+                        })
+                        .accessDeniedHandler((request, response, accessDeniedException) -> {
+                            response.setStatus(HttpStatus.FORBIDDEN.value());
+                            response.setContentType(MediaType.APPLICATION_JSON_VALUE);
+                            response.getWriter().write(
+                                    "{\"status\":403,\"message\":\"Access denied\",\"data\":null}"
+                            );
+                        })
                 )
                 .authenticationProvider(authenticationProvider())
 

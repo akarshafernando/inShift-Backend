@@ -23,6 +23,9 @@ public class EmployeePresenceCheckBiometricController {
             @RequestParam String deviceFingerprint,
             Authentication auth
     ) {
+        System.out.println("=== PRESENCE BIOMETRIC ===");
+        System.out.println("Employee: " + auth.getName());
+        System.out.println("Fingerprint received: " + deviceFingerprint);
         return new APIResponse<>(
                 200,
                 "Presence biometric options fetched successfully",

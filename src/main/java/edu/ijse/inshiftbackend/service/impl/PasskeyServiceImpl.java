@@ -181,7 +181,10 @@ public class PasskeyServiceImpl implements PasskeyService {
         } catch (BadRequestException e) {
             throw e;
         } catch (Exception e) {
-            throw new BadRequestException("Passkey registration verification failed");
+            e.printStackTrace();
+            throw new BadRequestException(
+                    "Passkey registration verification failed: " + e.getMessage()
+            );
         }
     }
 
@@ -276,7 +279,11 @@ public class PasskeyServiceImpl implements PasskeyService {
         } catch (BadRequestException e) {
             throw e;
         } catch (Exception e) {
-            throw new BadRequestException("Passkey assertion verification failed");
+            e.printStackTrace();
+
+            throw new BadRequestException(
+                    "Passkey assertion verification failed: " + e.getMessage()
+            );
         }
     }
 

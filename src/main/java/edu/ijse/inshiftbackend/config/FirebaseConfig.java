@@ -28,7 +28,9 @@ public class FirebaseConfig {
 
             if (FirebaseApp.getApps().isEmpty()) {
                 FirebaseApp.initializeApp(options);
+                System.out.println("Firebase initialized successfully");
             }
+
         } catch (Exception e) {
             throw new RuntimeException("Firebase initialization failed", e);
         }

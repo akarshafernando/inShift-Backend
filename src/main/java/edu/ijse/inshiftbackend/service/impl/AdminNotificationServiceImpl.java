@@ -74,8 +74,15 @@ public class AdminNotificationServiceImpl implements AdminNotificationService {
                 sentAtLeastOne = true;
 
             } catch (Exception e) {
-                System.err.println("Failed to send test notification to token id "
-                        + tokenEntity.getId() + ": " + e.getMessage());
+                System.err.println("=======================================");
+                System.err.println("FAILED TO SEND TEST NOTIFICATION");
+                System.err.println("Token row id: " + tokenEntity.getId());
+                System.err.println("Employee id: " + employee.getEmployeeId());
+                System.err.println("Token start: " + tokenEntity.getFcmToken().substring(0, Math.min(40, tokenEntity.getFcmToken().length())));
+                System.err.println("Error class: " + e.getClass().getName());
+                System.err.println("Error message: " + e.getMessage());
+                e.printStackTrace();
+                System.err.println("=======================================");
             }
         }
 

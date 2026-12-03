@@ -53,6 +53,7 @@ public class BootstrapAdminRunner implements CommandLineRunner {
                 .phone(null)
                 .role(Role.ADMIN)
                 .active(true)
+                .mustChangePassword(false)
                 .branch(branch)
                 .passwordHash(passwordEncoder.encode(adminPassword))
                 .build();

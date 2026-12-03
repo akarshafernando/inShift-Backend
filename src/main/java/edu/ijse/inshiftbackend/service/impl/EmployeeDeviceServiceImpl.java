@@ -36,7 +36,7 @@ public class EmployeeDeviceServiceImpl implements EmployeeDeviceService {
     public DeviceEnrollResponseDTO enrollMyDevice(DeviceEnrollRequestDTO dto, String employeeEmail) {
         validateEnrollRequest(dto);
 
-        Employee employee = employeeRepository.findByEmail(employeeEmail)
+        Employee employee = employeeRepository.findByEmailForUpdate(employeeEmail)
                 .orElseThrow(() -> new ResourceNotFoundException("Employee not found"));
 
         LocalDateTime now = LocalDateTime.now();
