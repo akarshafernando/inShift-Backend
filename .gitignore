@@ -34,6 +34,7 @@ build/
 ### VS Code ###
 .vscode/
 
-inshift-8b9f0-firebase-adminsdk-fbsvc-17358387c2.json
-
+### Secrets ###
+*firebase-adminsdk*.json
 src/main/resources/application.properties
+src/main/resources/application-*.properties
